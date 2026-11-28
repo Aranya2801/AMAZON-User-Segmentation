@@ -1,0 +1,41 @@
+# Settings for `python -m amzseg.pipeline`.
+# Paths are relative to the repo root.
+
+data_path: data/raw/amazon_customer_data.csv
+out_dir: reports
+seed: 42
+
+audit:
+  # rows where num_returns > total_orders (return_rate_pct > 100)
+  drop_impossible_returns: true
+  # customers with 0 orders but non-zero spend. Kept, but orders/AOV get fixed.
+  repair_zero_order_spend: true
+
+features:
+  # columns that go into clustering. Picked after the signal audit
+  # (see reports/tables/signal_audit.csv), not before.
+  cluster_cols:
+    - log_spend
+    - log_orders
+    - log_aov
+    - return_rate
+    - avg_review_score
+    - log_wishlist
+    - browsing_min
+  # log1p is applied to these before scaling
+  log_cols: [total_spend_usd, total_orders, avg_order_value, wishlist_items]
+
+clustering:
+  k_range: [2, 3, 4, 5, 6, 7, 8, 9, 10]
+  algorithms: [kmeans, gmm, ward]
+  # k=2 (active vs dormant) always wins on silhouette; we need more than
+  # that for targeting, so k is searched from 4 upward
+  min_k: 4
+  # k values whose mean bootstrap ARI is below this are not considered
+  min_stability: 0.95
+  n_bootstrap: 50
+  bootstrap_frac: 0.8
+
+classification:
+  cv_folds: 5
+  test_size: 0.2
