@@ -1,0 +1,55 @@
+{
+  "rows_raw": 5000,
+  "rows_clean": 4789,
+  "audit": {
+    "n_rows": 5000,
+    "n_duplicate_ids": 0,
+    "n_missing": 0,
+    "returns_gt_orders": 211,
+    "zero_orders_with_spend": 227,
+    "negative_values": 0,
+    "churn_score_out_of_range": 0,
+    "aov_mismatch": 0
+  },
+  "chosen_k": {
+    "kmeans": 5,
+    "gmm": 4,
+    "ward": 5
+  },
+  "selected": {
+    "algorithm": "kmeans",
+    "k": 5
+  },
+  "selected_scores": {
+    "silhouette": 0.3687540148933839,
+    "davies_bouldin": 1.0645759342400367,
+    "calinski_harabasz": 2935.7990957988663,
+    "stability_ari_mean": 0.9910839432703878,
+    "ARI": 0.695807505722891,
+    "NMI": 0.8121645679910877
+  },
+  "null_silhouette_mean": 0.12090059911423845,
+  "null_silhouette_max": 0.12466468779423805,
+  "sensitivity_k_plus_1": {
+    "k": 6.0,
+    "ARI": 0.855726302658014,
+    "NMI": 0.8562803644441619,
+    "silhouette": 0.3195445600390856,
+    "davies_bouldin": 1.1036752002390886,
+    "calinski_harabasz": 2968.57002543586
+  },
+  "satisfaction_only_f1": 0.31772303724123296,
+  "informative_columns": [
+    "total_spend_usd",
+    "customer_lifetime_value",
+    "avg_daily_browsing_min",
+    "total_orders",
+    "wishlist_items",
+    "avg_review_score",
+    "avg_order_value",
+    "num_returns",
+    "satisfaction_rating",
+    "return_rate_pct"
+  ],
+  "fast_mode": false
+}

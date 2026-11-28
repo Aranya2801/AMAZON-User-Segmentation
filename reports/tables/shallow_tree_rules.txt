@@ -1,0 +1,16 @@
+|--- total_spend_usd <= 799.7
+|   |--- wishlist_items <= 19.5
+|   |   |--- total_spend_usd <= 99.7
+|   |   |   |--- class: Inactive User
+|   |   |--- total_spend_usd >  99.7
+|   |   |   |--- class: Occasional Buyer
+|   |--- wishlist_items >  19.5
+|   |   |--- class: Bargain Hunter
+|--- total_spend_usd >  799.7
+|   |--- total_spend_usd <= 5005.2
+|   |   |--- num_returns <= 2.5
+|   |   |   |--- class: Loyal Shopper
+|   |   |--- num_returns >  2.5
+|   |   |   |--- class: Premium Spender
+|   |--- total_spend_usd >  5005.2
+|   |   |--- class: Premium Spender
