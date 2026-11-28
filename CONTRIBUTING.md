@@ -1,9 +1,8 @@
-# Contributing to AMAZON User Segmentation
+# Contributing
 
-Thank you for your interest! Please read the contributing guidelines in README.md.
+Issues and PRs are welcome.
 
-## Quick Guide
-1. Fork → Branch → Code → Test → PR
-2. All tests must pass: `pytest tests/ -v`
-3. Format with: `black src/ tests/`
-4. Use conventional commits: `feat:`, `fix:`, `docs:`, `test:`
+1. `pip install -r requirements.txt && pip install -e .`
+2. make the change; add a test if it changes behaviour
+3. `pytest -q` and `python -m amzseg.pipeline --fast` should both pass
+4. if your change moves any reported number, regenerate `reports/` and update REPORT.md
